@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>課程列表</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #f7f7f7;
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .btn-submit {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 25px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>書籍清單</h1>
+
+    <form  method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>選取</th>
+                    <th>書籍代碼</th>
+                    <th>書名</th>
+                    <th>作者</th>
+                    <th>出版社</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 逐筆顯示資料 -->
+                <tr th:each="course : ${courseList}">
+                    <td>
+                        <!-- 勾選課程（value 可放課程代碼或名稱） -->
+                        <input type="checkbox" name="selectedCourses"
+                               th:value="${course.cid}">
+                    </td>
+                    <td th:text="${course.cid}">cid</td>
+    				<td th:text="${course.courseName}">bookName</td>
+    				<td th:text="${course.author}">author</td>
+    				<td th:text="${course.publisher}">publisher</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn-submit">送出借閱書籍</button>
+    </form>
+</body>
+</html>

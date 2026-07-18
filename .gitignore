@@ -1,0 +1,21 @@
+# Maven / Spring Boot
+target/
+*.class
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# Runtime / local files
+*.h2.db
+*.trace.db
+

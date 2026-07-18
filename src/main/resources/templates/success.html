@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>選課成功</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #f7f7f7;
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            margin: 30px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .btn-back {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 25px;
+            background-color: #28a745;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-back:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>借書成功！</h1>
+    <h3 th:text="'學生學號：' + ${student.id}"></h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>書籍代碼</th>
+                <th>書名</th>
+                <th>作者</th>
+                <th>出版社</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- 顯示學生已選課程 -->
+            <tr th:each="taken : ${takenList}">
+                <!--<td th:text="${taken.cid}"></td>-->
+        		<!--<td th:text="${taken.cid}"></td>-->
+        		<td th:text="${taken.cid}"></td>
+    			<td th:text="${taken.courseName}"></td>
+    			<td th:text="${taken.author}"></td>
+   				<td th:text="${taken.publisher}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/course}" class="btn-back">返回課程選單</a>
+</body>
+</html>
